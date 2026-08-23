@@ -1,0 +1,26 @@
+{
+  "name": "blockchain-voting-system",
+  "version": "1.0.0",
+  "description": "Educational blockchain voting prototype using Solidity smart contracts",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx hardhat test",
+    "compile": "npx hardhat compile",
+    "node": "npx hardhat node"
+  },
+  "keywords": [
+    "blockchain",
+    "solidity",
+    "voting",
+    "ethereum",
+    "smart-contract"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.0",
+    "chai": "^4.3.7",
+    "ethers": "^6.11.0"
+  }
+}

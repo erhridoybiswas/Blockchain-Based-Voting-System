@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain Voting System | Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">🗳️ Blockchain Voting System</div>
+    <div class="connection-box">
+      <select id="accountSelect">
+        <option value="">Select demo wallet</option>
+      </select>
+      <button id="connectWalletBtn" class="btn btn-primary">Connect Demo Wallet</button>
+      <span id="connectedAddress" class="connected-info">Not connected</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="adminTab">🛡️ Admin Dashboard</button>
+      <button class="tab-btn" data-tab="voterTab">🗳️ Voter Dashboard</button>
+      <button class="tab-btn" data-tab="resultsTab">📊 Results & Charts</button>
+      <button class="tab-btn" data-tab="logsTab">📜 Event Log</button>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <section id="adminTab" class="tab-content active">
+      <div class="card">
+        <h2>Election Status</h2>
+        <div class="status-grid">
+          <div><strong>Election:</strong> <span id="electionName">Student Council Election 2026</span></div>
+          <div><strong>Status:</strong> <span id="electionStatusBadge" class="badge">NOT_STARTED</span></div>
+          <div><strong>Start Time:</strong> <span id="startTime">—</span></div>
+          <div><strong>End Time:</strong> <span id="endTime">—</span></div>
+          <div><strong>Total Votes:</strong> <span id="totalVotesAdmin">0</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Candidate Management</h2>
+        <div class="form-row">
+          <input type="text" id="candidateName" placeholder="Candidate name" />
+          <input type="text" id="candidateParty" placeholder="Party / Group" />
+          <button id="addCandidateBtn" class="btn btn-success">Add Candidate</button>
+        </div>
+        <table class="styled-table" id="adminCandidateTable">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Party</th><th>Votes</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Voter Registration</h2>
+        <div class="form-row">
+          <select id="voterAddressSelect">
+            <option value="">Select dummy voter address</option>
+          </select>
+          <button id="registerVoterBtn" class="btn btn-success">Register Voter</button>
+        </div>
+        <p><strong>Registered Voters:</strong></p>
+        <ul id="registeredVotersList" class="voter-list"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Election Control</h2>
+        <div class="form-row">
+          <input type="number" id="durationMinutes" value="1" min="1" />
+          <button id="startElectionBtn" class="btn btn-warning">Start Election</button>
+          <button id="endElectionBtn" class="btn btn-danger">End Election</button>
+        </div>
+        <p class="hint">Duration is in minutes. Demo admin can end election manually.</p>
+      </div>
+    </section>
+
+    <!-- Voter Dashboard -->
+    <section id="voterTab" class="tab-content">
+      <div class="card">
+        <h2>Voter Dashboard</h2>
+        <div class="voter-info">
+          <span>Connected as:</span> <strong id="voterConnectedAddress">Not connected</strong>
+        </div>
+        <div class="eligibility">
+          <span>Eligibility:</span> <strong id="eligibilityStatus">Unknown</strong>
+        </div>
+        <div class="election-state">
+          <span>Election Status:</span> <strong id="voterElectionStatus">—</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Candidate List</h2>
+        <table class="styled-table" id="voterCandidateTable">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Party</th><th>Action</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="voteMessage" class="vote-message"></p>
+      </div>
+    </section>
+
+    <!-- Results & Charts -->
+    <section id="resultsTab" class="tab-content">
+      <div class="card">
+        <h2>Live Results</h2>
+        <canvas id="resultsBarChart" height="120"></canvas>
+      </div>
+      <div class="card">
+        <h2>Vote Distribution</h2>
+        <canvas id="resultsPieChart" height="180"></canvas>
+      </div>
+      <div class="card">
+        <h2>Result Table</h2>
+        <table class="styled-table" id="resultsTable">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Party</th><th>Votes</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="winnerDisplay" class="winner-box">Winner will be displayed after election ends.</div>
+      </div>
+    </section>
+
+    <!-- Event Log -->
+    <section id="logsTab" class="tab-content">
+      <div class="card">
+        <h2>Event Log</h2>
+        <table class="styled-table" id="eventLogTable">
+          <thead>
+            <tr><th>Time</th><th>Type</th><th>Message</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
